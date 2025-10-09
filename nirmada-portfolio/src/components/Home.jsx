@@ -11,7 +11,6 @@ export default function Home() {
       {/* Neon Frame */}
       <div className="mt-15 absolute inset-4 rounded-3xl border-2 border-[#1363DF] shadow-[0_0_25px_#00bfff] pointer-events-none"></div>
 
-      {/* Main Content */}
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
