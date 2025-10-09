@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaArrowRight } from "react-icons/fa";
-import profileImg from "../assets/image.jpg";
+import profileImg from "../assets/image.JPG";
 
 export default function Home() {
   return (
