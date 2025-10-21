@@ -1,28 +1,11 @@
 import { motion } from "framer-motion";
 
 export default function About() {
-  const skillCategories = [
-    {
-      category: "Programming Languages",
-      skills: ["Python", "Java", "C#", "JavaScript", "PHP", "C++"]
-    },
-    {
-      category: "Frameworks & Libraries",
-      skills: ["React", "Node.js", "Express.js", "Flask", "MERN Stack", "ASP.NET", "Spring Boot"]
-    },
-    {
-      category: "Databases",
-      skills: ["MongoDB", "MySQL", "SQL Server", "Firebase"]
-    },
-    {
-      category: "AI / ML & Cloud",
-      skills: ["PyTorch", "NLP", "OpenAI API", "AWS", "Google Cloud"]
-    }
-  ];
-
   return (
-    <section id="about" className="min-h-screen flex flex-col justify-center items-center px-6 py-20 bg-black text-white">
-      
+    <section
+      id="about"
+      className="min-h-screen flex flex-col justify-center items-center px-6 py-20 bg-black text-white"
+    >
       {/* Title */}
       <motion.h2
         initial={{ opacity: 0, y: -20 }}
@@ -40,13 +23,39 @@ export default function About() {
         transition={{ duration: 1, delay: 0.3 }}
         className="text-gray-300 max-w-3xl text-lg md:text-xl leading-relaxed text-center mb-12"
       >
-        I’m <span className="text-blue-400 font-semibold">Nirmada Edirisinghe</span>, a First-Class 
-        Computer Science & Software Engineering graduate specializing in <span className="text-blue-400">AI</span> 
-        and <span className="text-blue-400">Full-Stack Development</span>. I build intelligent, 
-        data-driven systems and modern web applications using <span className="text-blue-400">Python, React, Node.js, MongoDB</span>, 
-        and cloud technologies. <br /><br />
-        My goal is to create scalable solutions combining <span className="text-blue-400">Machine Learning</span>, 
-        <span className="text-blue-400"> NLP</span>, and cutting-edge web technologies to solve real-world challenges.
+        I’m{" "}
+        <span className="text-blue-400 font-semibold">
+          Nirmada Edirisinghe
+        </span>
+        , a passionate{" "}
+        <span className="text-blue-400">
+          Software Engineer
+        </span>{" "}
+        and{" "}
+        <span className="text-blue-400">
+          AI Enthusiast
+        </span>{" "}
+        with a First-Class BSc (Hons) in Computer Science & Software Engineering. 
+        I specialize in building intelligent, user-focused digital experiences 
+        powered by{" "}
+        <span className="text-blue-400">
+          React, Python, Node.js, Flask, and MongoDB
+        </span>
+        . <br />
+        <br />
+        I enjoy turning complex problems into elegant, scalable solutions — 
+        blending modern web technologies with{" "}
+        <span className="text-blue-400">Machine Learning</span>,{" "}
+        <span className="text-blue-400">Natural Language Processing (NLP)</span>, 
+        and cloud integrations on{" "}
+        <span className="text-blue-400">AWS</span> and{" "}
+        <span className="text-blue-400">GCP</span>. 
+        My projects often explore how AI can enhance creativity, productivity, 
+        and human–computer interaction. <br />
+        <br />
+        I’m driven by curiosity, continuous learning, and a passion for 
+        crafting technology that truly makes a difference — combining precision 
+        in code with creativity in design.
       </motion.p>
     </section>
   );
