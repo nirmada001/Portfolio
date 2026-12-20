@@ -1,34 +1,54 @@
-import { FaHome, FaUser, FaCode, FaProjectDiagram, FaEnvelope } from "react-icons/fa";
+import { useState } from "react";
+import { FaBars, FaTimes } from "react-icons/fa";
+
+const links = ["about", "experience", "skills", "projects", "education", "contact"];
 
 export default function Navbar() {
-  const handleScroll = (id) => {
-    const section = document.getElementById(id);
-    if (section) section.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const links = [
-    { id: "home", icon: <FaHome />, label: "Home" },
-    { id: "about", icon: <FaUser />, label: "About" },
-    { id: "skills", icon: <FaCode />, label: "Skills" },
-    { id: "projects", icon: <FaProjectDiagram />, label: "Projects" },
-    { id: "contact", icon: <FaEnvelope />, label: "Contact" },
-  ];
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-3 left-3 z-50 w-fit">
-      <div className="flex items-center bg-black/70 backdrop-blur-md border border-blue-500/50 shadow-[0_0_20px_#00bfff80] rounded-r-full px-4 md:px-8 py-2 md:py-3 space-x-4 md:space-x-6">
-        {links.map((link) => (
-          <button
-            key={link.id}
-            onClick={() => handleScroll(link.id)}
-            className="flex items-center gap-1 md:gap-2 text-gray-300 hover:text-[#DFF6FF] transition-all text-xs md:text-base"
-          >
-            <span className="text-base md:text-lg text-blue-400">{link.icon}</span>
-            {/* Hide labels on small screens */}
-            <span className="hidden sm:inline">{link.label}</span>
-          </button>
-        ))}
-      </div>
-    </nav>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/70 backdrop-blur-md">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <a href="#home" className="text-lg font-extrabold tracking-tight text-white">
+          N<span className="text-accent-soft">E</span>
+          <span className="text-accent">.</span>
+        </a>
+
+        <ul className="hidden gap-8 text-sm md:flex">
+          {links.map((link) => (
+            <li key={link}>
+              <a href={`#${link}`} className="capitalize text-slate-400 transition-colors hover:text-white">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          className="text-xl text-slate-300 md:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          {open ? <FaTimes /> : <FaBars />}
+        </button>
+      </nav>
+
+      {open && (
+        <ul className="space-y-1 border-t border-line/60 px-6 py-4 md:hidden">
+          {links.map((link) => (
+            <li key={link}>
+              <a
+                href={`#${link}`}
+                onClick={() => setOpen(false)}
+                className="block py-2 capitalize text-slate-300 hover:text-white"
+              >
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
   );
 }

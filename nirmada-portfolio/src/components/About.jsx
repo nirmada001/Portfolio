@@ -1,62 +1,44 @@
 import { motion } from "framer-motion";
+import Section from "./Section";
+import { reveal } from "./reveal";
+
+const facts = [
+  ["Role", "Associate QA Engineer"],
+  ["Company", "Datalake Creative"],
+  ["Location", "Kurunegala, Sri Lanka"],
+  ["Degree", "BSc (Hons) CS & SE, First Class"],
+  ["Certification", "ISTQB Foundation Level"],
+];
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="min-h-screen flex flex-col justify-center items-center px-6 py-20 bg-black text-white"
-    >
-      {/* Title */}
-      <motion.h2
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        className="text-4xl md:text-5xl font-extrabold text-blue-100 mb-6 drop-shadow-[0_0_10px_#123175]"
-      >
-        About Me
-      </motion.h2>
+    <Section id="about" eyebrow="01. About" title="Quality is a feature">
+      <div className="grid gap-12 md:grid-cols-[1.4fr_1fr]">
+        <motion.div {...reveal} className="space-y-5 text-lg leading-relaxed text-slate-400">
+          <p>
+            I'm an <span className="text-white">ISTQB-certified QA engineer</span> with experience across functional,
+            integration, API, end-to-end, regression and performance testing of web, mobile and backend systems.
+          </p>
+          <p>
+            I build and maintain automated test suites with <span className="text-accent-soft">Playwright</span>,{" "}
+            <span className="text-accent-soft">Appium</span> and <span className="text-accent-soft">Python/pytest</span>,
+            including database-backed API tests that set up and clean up their own test data.
+          </p>
+          <p>
+            I'm also applying AI to testing: I'm building an <span className="text-white">AI QA agent</span> that
+            turns plain-language requirements into test scenarios and browser tests.
+          </p>
+        </motion.div>
 
-      {/* Intro */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
-        className="text-gray-300 max-w-3xl text-lg md:text-xl leading-relaxed text-center mb-12"
-      >
-        I’m{" "}
-        <span className="text-blue-400 font-semibold">
-          Nirmada Edirisinghe
-        </span>
-        , a passionate{" "}
-        <span className="text-blue-400">
-          Software Engineer
-        </span>{" "}
-        and{" "}
-        <span className="text-blue-400">
-          AI Enthusiast
-        </span>{" "}
-        with a First-Class BSc (Hons) in Computer Science & Software Engineering. 
-        I specialize in building intelligent, user-focused digital experiences 
-        powered by{" "}
-        <span className="text-blue-400">
-          React, Python, Node.js, Flask, and MongoDB
-        </span>
-        . <br />
-        <br />
-        I enjoy turning complex problems into elegant, scalable solutions — 
-        blending modern web technologies with{" "}
-        <span className="text-blue-400">Machine Learning</span>,{" "}
-        <span className="text-blue-400">Natural Language Processing (NLP)</span>, 
-        and cloud integrations on{" "}
-        <span className="text-blue-400">AWS</span> and{" "}
-        <span className="text-blue-400">GCP</span>. 
-        My projects often explore how AI can enhance creativity, productivity, 
-        and human–computer interaction. <br />
-        <br />
-        I’m driven by curiosity, continuous learning, and a passion for 
-        crafting technology that truly makes a difference — combining precision 
-        in code with creativity in design.
-      </motion.p>
-    </section>
+        <motion.dl {...reveal} className="divide-y divide-line rounded-2xl border border-line bg-panel/60 p-6">
+          {facts.map(([k, v]) => (
+            <div key={k} className="flex justify-between gap-4 py-3 text-sm first:pt-0 last:pb-0">
+              <dt className="text-slate-500">{k}</dt>
+              <dd className="text-right font-medium text-slate-200">{v}</dd>
+            </div>
+          ))}
+        </motion.dl>
+      </div>
+    </Section>
   );
 }

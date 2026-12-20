@@ -1,106 +1,101 @@
 import { motion } from "framer-motion";
-import summarizerImg from "../assets/summarizer.png";
-import emotionImg from "../assets/emotion.png";
-import taskmasterImg from "../assets/taskmaster.png";
-import cuisineImg from "../assets/Signature Cuisine.png";
-import { FaArrowRight} from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa";
+import Section from "./Section";
+import { reveal } from "./reveal";
 
-const projects = [
+const agentFlow = ["Requirement", "Test scenarios", "Playwright run", "Pass / fail + evidence"];
+
+const workProducts = [
   {
-    title: "Smart AI Document Summarizer",
-    desc: "AI-powered app to generate text summaries with tone and length customization.",
-    tech: ["Flask", "React", "MongoDB", "OpenAI API"],
-    img: summarizerImg,
-    link: "https://github.com/nirmada001/AI-Powered-Smart-Document-Summarizer.git",
+    name: "ReAktu",
+    type: "Web & mobile app",
+    desc: "Playwright suites for authentication, profile, topic and comment flows, plus Appium/WebdriverIO/Mocha mobile regression.",
+    tech: ["Playwright", "Appium", "WebdriverIO", "Mocha", "POM"],
   },
   {
-    title: "Emotion Detection & Writing Improvement",
-    desc: "Web app detecting emotions in text and providing writing suggestions using AI.",
-    tech: ["Python", "Flask", "Firebase", "DistilBERT", "VADER"],
-    img: emotionImg,
-    link: "https://github.com/nirmada001/Emotion-Detection-WebApp",
+    name: "Wizzie Words",
+    type: "Learning app · Oxford Languages",
+    desc: "Appium automation and manual test cases for a dyslexia-friendly learning app, including accessibility features.",
+    tech: ["Appium", "JavaScript", "Accessibility"],
   },
   {
-    title: "Task Master - MERN To-Do List with AI Chatbot",
-    desc: "Full-stack productivity tool with AI chatbot integration for task assistance.",
-    tech: ["MERN Stack", "OpenAI API"],
-    img: taskmasterImg,
-    link: "https://github.com/nirmada001/Task-Master",
+    name: "Channel Direct",
+    type: "Backend APIs",
+    desc: "pytest API tests whose fixtures create a fresh test database per run and drop it afterwards, so tests stay isolated.",
+    tech: ["Python", "pytest", "SQL"],
   },
   {
-    title: "Signature Cuisine - Restaurant Management System",
-    desc: "Web app for managing restaurant operations, including reservations and orders.",
-    tech: ["PHP", "HTML", "CSS", "MySQL"],
-    img: cuisineImg,
-    link: "https://github.com/nirmada001/Signature-Cuisine-Restaurant-Management-System"
+    name: "Hachy",
+    type: "Project management app",
+    desc: "Functional and regression testing, plus release validation.",
+    tech: ["Functional", "Regression"],
   },
 ];
 
+function Tags({ items }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {items.map((t) => (
+        <span key={t} className="rounded-md bg-accent/10 px-2 py-1 font-mono text-xs text-accent-soft">
+          {t}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function SubHeading({ children }) {
+  return <h3 className="mb-6 mt-16 text-sm font-semibold uppercase tracking-widest text-slate-500">{children}</h3>;
+}
+
 export default function Projects() {
   return (
-    <section id="projects" className="min-h-screen bg-black py-20 px-6 text-white">
-      {/* Section Title */}
-      <motion.h2
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        className="text-4xl md:text-5xl font-extrabold text-blue-100 mb-12 text-center"
+    <Section id="projects" eyebrow="04. Projects" title="Things I've built and tested">
+      {/* Featured personal project */}
+      <motion.article
+        {...reveal}
+        className="relative overflow-hidden rounded-3xl border border-accent/40 bg-gradient-to-br from-accent/15 via-panel to-ink p-8 md:p-10"
       >
-        Projects
-      </motion.h2>
+        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/20 blur-3xl" />
+        <div className="relative">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">Featured</span>
+            <span className="rounded-full border border-accent-soft/40 px-3 py-1 text-xs text-accent-soft">In progress</span>
+          </div>
+          <h3 className="mt-4 text-2xl font-bold text-white md:text-3xl">AI QA Testing Agent</h3>
+          <p className="mt-3 max-w-3xl text-slate-400">
+            A personal project that turns plain-language requirements into positive and negative test scenarios, runs
+            them with Playwright, and returns a pass/fail verdict with evidence. Built with Claude Code and Pydantic
+            schemas. The scenario generator is complete and unit-tested with a mocked LLM; browser execution is in
+            progress.
+          </p>
 
-      {/* Project Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl mx-10">
-        {projects.map((project, i) => (
-          <motion.a
-            key={i}
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: i * 0.2 }}
-            whileHover={{ scale: 1.05 }}
-            className="rounded-2xl shadow-[0_0_15px_#00bfff60] bg-black/80 overflow-hidden transition-all flex flex-col"
-          >
-            {/* Project Image */}
-            <div className="relative w-full h-56 md:h-50 overflow-hidden">
-              <motion.img
-                src={project.img}
-                alt={project.title}
-                className="w-full h-full  transition-transform duration-500"
-              />
-            </div>
+          <ol className="mt-8 flex flex-wrap items-center gap-3 font-mono text-sm">
+            {agentFlow.map((step, i) => (
+              <li key={step} className="flex items-center gap-3">
+                <span className="rounded-lg border border-line bg-ink/80 px-3 py-2 text-slate-200">{step}</span>
+                {i < agentFlow.length - 1 && <FaArrowRight className="text-accent-soft" />}
+              </li>
+            ))}
+          </ol>
 
-            {/* Project Details */}
-            <div className="p-6 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 className="text-xl font-semibold text-[#DFF6FF] mb-2">
-                  {project.title}
-                </h3>
-                <p className="text-gray-300 mb-3">{project.desc}</p>
+          <div className="mt-8">
+            <Tags items={["Python", "Playwright", "Claude API", "Pydantic"]} />
+          </div>
+        </div>
+      </motion.article>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-2">
-                  {project.tech.map((techItem, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1 shadow-[0_0_5px_#00bfff] bg-black text-[#DFF6FF] rounded-full text-sm transition-all hover:bg-black hover:shadow-[0_0_10px_#00bfff] hover:border-0"
-                    >
-                      {techItem}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* View Project*/}
-              <span className="mt-5 inline-block text-center px-4 py-2 bg-black text-[#DFF6FF] border-2 border-[#DFF6FF] rounded-full font-semibold hover:shadow-[0_0_20px_#00bfff] hover:border-0 transition-all">
-                View Project <FaArrowRight className="inline" />
-              </span>
-            </div>
-          </motion.a>
+      <SubHeading>Products I test at Datalake Creative</SubHeading>
+      <div className="grid gap-5 md:grid-cols-2">
+        {workProducts.map((p) => (
+          <motion.article key={p.name} {...reveal} className="rounded-2xl border border-line bg-panel/60 p-6 transition hover:border-accent/60">
+            <p className="font-mono text-xs text-slate-500">{p.type}</p>
+            <h4 className="mt-1 text-lg font-semibold text-white">{p.name}</h4>
+            <p className="mb-4 mt-2 text-sm leading-relaxed text-slate-400">{p.desc}</p>
+            <Tags items={p.tech} />
+          </motion.article>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

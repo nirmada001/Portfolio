@@ -1,146 +1,109 @@
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaArrowRight } from "react-icons/fa";
-import profileImg from "../assets/image.JPG";
+import profileImg from "../assets/profile.webp";
+
+const stats = [
+  { value: "ISTQB", label: "Certified Tester" },
+  { value: "4", label: "Products tested" },
+  { value: "1st Class", label: "BSc (Hons)" },
+];
+
+const testRun = ["auth.spec.js", "profile.spec.js", "topics.spec.js", "comments.spec.js"];
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex justify-center items-center bg-black text-white relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black via-[#001a33] to-black opacity-90"></div>
+    <section id="home" className="relative overflow-hidden px-6 pt-32 pb-24 md:pt-40">
+      <div className="bg-grid pointer-events-none absolute inset-0" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
 
-      {/* Neon Frame */}
-      <div className="mt-15 absolute inset-4 rounded-3xl border-2 border-[#1363DF] shadow-[0_0_25px_#00bfff] pointer-events-none"></div>
+      <div className="relative mx-auto grid max-w-6xl items-center gap-16 md:grid-cols-[1.2fr_1fr]">
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-medium text-accent-soft">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-accent-soft" />
+            Associate QA Engineer at Datalake Creative
+          </span>
 
-      <motion.div
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        className="relative z-10 max-w-6xl w-full px-8 py-10 mt-12 flex flex-col md:flex-row items-center justify-between gap-12"
-      >
-        {/* Text in left side */}
-        <div className="text-center justify-center md:text-left flex-1">
-          <motion.h1
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="text-4xl md:text-6xl font-extrabold mb-4"
-          >
-            Hi, I’m <span className="">Nirmada Edirisinghe</span>
-          </motion.h1>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.6 }}
-            className="text-2xl md:text-3xl text-gray-300 mb-6"
-          >
-            AI & Full-Stack Developer
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="text-gray-400 text-lg leading-relaxed max-w-xl"
-          >
-            Passionate about creating intelligent, scalable, and data-driven applications.  
-            I love blending <span className="text-blue-400">AI</span>,{" "}
-            <span className="text-blue-400">machine learning</span>, and modern{" "}
-            <span className="text-blue-400">web technologies</span> to solve real-world challenges.  
-            <br />
-            <span className="text-blue-100 font-semibold">
-              Currently seeking internship opportunities to apply my skills and grow as a developer.
+          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white md:text-6xl">
+            Hi, I'm{" "}
+            <span className="bg-gradient-to-r from-accent-soft to-accent bg-clip-text text-transparent">
+              Nirmada Edirisinghe
             </span>
-          </motion.p>
+          </h1>
 
-          {/* Buttons */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="mt-10 flex flex-wrap justify-center md:justify-start gap-4"
-          >
+          <p className="mt-4 text-xl font-medium text-slate-200 md:text-2xl">Quality Assurance Engineer</p>
+
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
+            I test web, mobile and backend systems, and automate the checks that matter with{" "}
+            <span className="text-accent-soft">Playwright</span>, <span className="text-accent-soft">Appium</span>{" "}
+            and <span className="text-accent-soft">Python/pytest</span>. Now exploring AI-assisted testing.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="px-8 py-3 border-2 border-[#DFF6FF] text-[#DFF6FF] font-semibold rounded-full hover:shadow-[0_0_20px_#00bfff] hover:bg-black hover:text-[#DFF6FF] hover:border-0 transition-all flex items-center gap-2"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-white shadow-[0_0_30px_-5px] shadow-accent transition hover:bg-blue-500"
             >
-              View My Work <FaArrowRight />
+              View my work <FaArrowRight />
             </a>
-
             <a
               href="#contact"
-              className="px-8 py-3 border-2 border-[#DFF6FF] rounded-full text-[#DFF6FF] font-semibold hover:shadow-[0_0_20px_#00bfff] transition-all"
+              className="rounded-full border border-line px-6 py-3 font-semibold text-slate-200 transition hover:border-accent-soft hover:text-white"
             >
-              Contact Me
+              Get in touch
             </a>
-          </motion.div>
+            <div className="ml-2 flex gap-4 text-2xl text-slate-400">
+              <a href="https://github.com/nirmada001" target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-white">
+                <FaGithub />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/nirmada-edirisinghe-4aa640221"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="hover:text-white"
+              >
+                <FaLinkedin />
+              </a>
+            </div>
+          </div>
 
-          {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.2 }}
-            className="mt-10 flex justify-center md:justify-start space-x-8 text-3xl"
-          >
-            <a
-              href="https://github.com/nirmada001"
-              target="_blank"
-              rel="noreferrer"
-              className="justify-center text-gray-400 hover:text-[#DFF6FF] transition-all"
-            >
-              <FaGithub />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/nirmada-edirisinghe-4aa640221"
-              target="_blank"
-              rel="noreferrer"
-              className="justify-center text-gray-400 hover:text-[#DFF6FF] transition-all"
-            >
-              <FaLinkedin />
-            </a>
-          </motion.div>
-        </div>
+          <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="text-xl font-bold text-white md:text-2xl">{s.value}</dt>
+                <dd className="mt-1 text-xs text-slate-500 md:text-sm">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
 
-        {/* RIGHT: Profile Image */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="flex justify-center flex-1"
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="relative mx-auto w-full max-w-sm"
         >
-          <div className="w-60 h-60 md:w-72 md:h-72 rounded-full overflow-hidden border shadow-[0_0_20px_#00bfff] hover:shadow-[0_0_60px_#00bfff] transition-all duration-500">
+          <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-accent/40 to-transparent blur-2xl" />
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-line">
             <img
               src={profileImg}
               alt="Nirmada Edirisinghe"
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover object-top"
             />
           </div>
-        </motion.div>
-      </motion.div>
 
-      {/* Floating Animated Particles */}
-      <div className="absolute top-0 left-0 right-0 w-full h-full overflow-hidden z-0">
-        {Array.from({ length: 30 }).map((_, i) => (
-          <motion.span
-            key={i}
-            className="absolute w-2 h-2 bg-blue-400 rounded-full opacity-50"
-            initial={{
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-              scale: Math.random() * 1.5,
-            }}
-            animate={{
-              y: [Math.random() * window.innerHeight, -20],
-              opacity: [0.5, 0],
-            }}
-            transition={{
-              duration: 6 + Math.random() * 5,
-              repeat: Infinity,
-              repeatDelay: Math.random() * 2,
-            }}
-          />
-        ))}
+          {/* Small test-run card: a nod to the Playwright suites in the CV */}
+          <div className="absolute -bottom-8 -left-6 w-60 rounded-xl border border-line bg-panel/95 p-4 font-mono text-xs shadow-2xl backdrop-blur md:-left-16">
+            <p className="text-slate-500">$ npx playwright test</p>
+            {testRun.map((t) => (
+              <p key={t} className="mt-1 text-slate-300">
+                <span className="text-accent-soft">✓</span> {t}
+              </p>
+            ))}
+            <p className="mt-2 font-semibold text-accent-soft">4 passed</p>
+          </div>
+        </motion.div>
       </div>
-    </div>
+    </section>
   );
 }
