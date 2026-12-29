@@ -33,7 +33,7 @@ const roles = [
 
 export default function Experience() {
   return (
-    <Section id="experience" eyebrow="02. Experience" title="Where I've worked">
+    <Section id="experience" eyebrow="02. Experience" title="QA work experience">
       <ol className="relative space-y-12 border-l border-line pl-8">
         {roles.map((role) => (
           <motion.li key={role.title} {...reveal} className="relative">

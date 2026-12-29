@@ -1,0 +1,40 @@
+# Nirmada Edirisinghe
+
+> ISTQB-certified Associate Quality Assurance Engineer at Datalake Creative, based in Kurunegala, Sri Lanka. Tests web, mobile and backend systems with Playwright, Appium and Python/pytest.
+
+## Key facts
+
+- Name: Nirmada Edirisinghe
+- Current role: Associate Quality Assurance Engineer, Datalake Creative (August 2026 to present)
+- Previous role: Software Engineering Intern (QA Focused), Datalake Creative (February 2026 to August 2026)
+- Location: Kurunegala, Sri Lanka
+- Certifications: ISTQB Certified Tester Foundation Level; AWS Educate Introduction to Generative AI
+- Education: BSc (Hons) Computer Science and Software Engineering, First Class, University of Bedfordshire at SLIIT (2024-2025); Higher Diploma in Computing and Software Engineering, Distinction, Cardiff Metropolitan University at ICBT (2022-2023)
+
+## Skills
+
+- Test automation: Playwright (JavaScript), Appium, WebdriverIO, Mocha, Page Object Model
+- API and backend testing: Python, pytest, Postman, REST APIs
+- Performance testing: k6 load testing
+- Testing practice: functional, integration, end-to-end, regression, smoke, exploratory and accessibility testing
+- Databases: SQL, MySQL, MS SQL Server, MongoDB, Firebase
+- AI-assisted testing: Claude API, Claude Code, LLM-generated test scenarios, Pydantic
+- Languages: JavaScript, Python, SQL, Java
+
+## Products tested at Datalake Creative
+
+- ReAktu: Playwright web automation and Appium/WebdriverIO/Mocha mobile automation
+- Wizzie Words: Appium automation and test cases for a dyslexia-friendly learning app for Oxford Languages
+- Channel Direct: Python/pytest backend API tests with an isolated test database per run
+- Hachy: functional and regression testing of a project management application
+
+## Personal project
+
+- AI QA Testing Agent (in progress): turns plain-language requirements into positive and negative test scenarios. The scenario generator is complete; Playwright browser execution is in progress. Built with Python, Playwright, the Claude API and Pydantic.
+
+## Links
+
+- [Portfolio](https://nirmadaedirisinghe.vercel.app/): experience, skills, projects, education and FAQ
+- [LinkedIn](https://www.linkedin.com/in/nirmada-edirisinghe-4aa640221): professional profile
+- [GitHub](https://github.com/nirmada001): code repositories
+- [Email](mailto:nirmada0504@gmail.com): contact

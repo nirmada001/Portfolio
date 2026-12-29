@@ -12,7 +12,7 @@ const facts = [
 
 export default function About() {
   return (
-    <Section id="about" eyebrow="01. About" title="Quality is a feature">
+    <Section id="about" eyebrow="01. About" title="About Nirmada Edirisinghe">
       <div className="grid gap-12 md:grid-cols-[1.4fr_1fr]">
         <motion.div {...reveal} className="space-y-5 text-lg leading-relaxed text-slate-400">
           <p>

@@ -1,0 +1,12 @@
+/* TEAM */
+Name: Nirmada Edirisinghe
+Role: Quality Assurance Engineer
+Location: Kurunegala, Sri Lanka
+LinkedIn: https://www.linkedin.com/in/nirmada-edirisinghe-4aa640221
+GitHub: https://github.com/nirmada001
+
+/* SITE */
+Last update: 2026/12/29
+Language: English
+Built with: React, Vite, Tailwind CSS, Framer Motion
+Hosted on: Vercel

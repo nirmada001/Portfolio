@@ -10,7 +10,7 @@ const links = [
 
 export default function Contact() {
   return (
-    <Section id="contact" eyebrow="06. Contact" title="Let's work together">
+    <Section id="contact" eyebrow="07. Contact" title="Let's work together">
       <motion.div
         {...reveal}
         className="relative overflow-hidden rounded-3xl border border-line bg-panel/60 p-8 text-center md:p-14"

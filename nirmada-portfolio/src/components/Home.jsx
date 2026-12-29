@@ -17,7 +17,7 @@ export default function Home() {
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 md:grid-cols-[1.2fr_1fr]">
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+        <motion.div initial={{ y: 30 }} animate={{ y: 0 }} transition={{ duration: 0.7 }}>
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-medium text-accent-soft">
             <span className="h-2 w-2 animate-pulse rounded-full bg-accent-soft" />
             Associate QA Engineer at Datalake Creative
@@ -78,8 +78,8 @@ export default function Home() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ scale: 0.95 }}
+          animate={{ scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2 }}
           className="relative mx-auto w-full max-w-sm"
         >
@@ -87,7 +87,8 @@ export default function Home() {
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-line">
             <img
               src={profileImg}
-              alt="Nirmada Edirisinghe"
+              alt="Nirmada Edirisinghe, Quality Assurance Engineer"
+              fetchPriority="high"
               className="h-full w-full object-cover object-top"
             />
           </div>

@@ -50,7 +50,7 @@ function SubHeading({ children }) {
 
 export default function Projects() {
   return (
-    <Section id="projects" eyebrow="04. Projects" title="Things I've built and tested">
+    <Section id="projects" eyebrow="04. Projects" title="QA projects & products I test">
       {/* Featured personal project */}
       <motion.article
         {...reveal}

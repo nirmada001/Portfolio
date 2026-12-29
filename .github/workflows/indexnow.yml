@@ -1,0 +1,23 @@
+name: IndexNow
+
+# Runs after Vercel reports a live production deployment, or manually from the Actions tab.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      # The key is public by design: IndexNow checks it against the .txt file on the site.
+      - name: Submit homepage
+        run: >-
+          curl --fail-with-body --silent --show-error --retry 3 --get https://api.indexnow.org/indexnow
+          --data-urlencode "url=https://nirmadaedirisinghe.vercel.app/"
+          --data-urlencode "key=78b2785f0de6488db1d75514390bd544"
+          --write-out "HTTP %{http_code}\n"

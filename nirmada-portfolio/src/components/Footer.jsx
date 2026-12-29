@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-line/60 px-6 py-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-slate-500 md:flex-row">
-        <p>&copy; {new Date().getFullYear()} Nirmada Edirisinghe</p>
+        <p suppressHydrationWarning>&copy; {new Date().getFullYear()} Nirmada Edirisinghe</p>
         <div className="flex gap-5 text-lg">
           <a href="mailto:nirmada0504@gmail.com" aria-label="Email" className="hover:text-accent-soft">
             <FaEnvelope />

@@ -20,7 +20,7 @@ const groups = [
 
 export default function Skills() {
   return (
-    <Section id="skills" eyebrow="03. Skills" title="My testing toolkit">
+    <Section id="skills" eyebrow="03. Skills" title="Software testing skills & tools">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {groups.map(({ icon: Icon, name, items }) => (
           <motion.div
